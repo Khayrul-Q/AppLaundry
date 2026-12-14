@@ -11,6 +11,7 @@ typedef struct {
     char jenisLayanan[20];
     float berat;
     double totalBiaya;
+    char status[20];
 } Transaksi;
 
 // Variabel global
@@ -30,7 +31,7 @@ int validasiTransaksi(char nama[], char noTelepon[],
 // Modul laporan
 void cetakLaporan(Transaksi data[], int jumlah);
 void tampilkanSemuaTransaksi(Transaksi data[], int jumlah);
-void tampilkanBerdasarkanLayanan(
+void ampilkanBerdasarkanLayanan(
     Transaksi data[], int jumlah, int kodeLayanan
 );
 float hitungTotalBerat(Transaksi data[], int jumlah);

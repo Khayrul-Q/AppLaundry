@@ -26,16 +26,17 @@ void muatDataFile(Transaksi data[], int *jumlah) {
 
     // Membaca data selama masih ada data di file
     while (*jumlah < 100 &&
-           fscanf(file, "%9[^|]|%49[^|]|%19[^|]|%19[^|]|%f|%lf",
-                  data[*jumlah].id,
-                  data[*jumlah].nama,
-                  data[*jumlah].noTelepon,
-                  data[*jumlah].jenisLayanan,
-                  &data[*jumlah].berat,
-                  &data[*jumlah].totalBiaya) == 6) {
+       fscanf(file, "%9[^|]|%49[^|]|%19[^|]|%19[^|]|%f|%lf|%19[^\n]\n",
+              data[*jumlah].id,
+              data[*jumlah].nama,
+              data[*jumlah].noTelepon,
+              data[*jumlah].jenisLayanan,
+              &data[*jumlah].berat,
+              &data[*jumlah].totalBiaya,
+              data[*jumlah].status) == 7) {
 
-        (*jumlah)++;
-    }
+    (*jumlah)++;
+}
 
     // Menutup file setelah selesai dibaca
     fclose(file);
@@ -59,13 +60,14 @@ void simpanDataFile(Transaksi data[], int jumlah) {
 
     // Menyimpan setiap transaksi ke dalam file
     for (int i = 0; i < jumlah; i++) {
-        fprintf(file, "%s|%s|%s|%s|%.2f|%.0f\n",
-                data[i].id,
-                data[i].nama,
-                data[i].noTelepon,
-                data[i].jenisLayanan,
-                data[i].berat,
-                data[i].totalBiaya);
+        fprintf(file, "%s|%s|%s|%s|%.2f|%.0f|%s\n",
+            data[i].id,
+            data[i].nama,
+            data[i].noTelepon,
+            data[i].jenisLayanan,
+            data[i].berat,
+            data[i].totalBiaya,
+            data[i].status);
     }
 
     // Menutup file setelah selesai disimpan

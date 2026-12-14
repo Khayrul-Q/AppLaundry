@@ -1,4 +1,3 @@
-
 #include "../include/laundry.h"
 
 // Fungsi untuk membuat ID transaksi otomatis
@@ -136,6 +135,7 @@ void inputTransaksi(Transaksi data[], int *jumlah) {
             strcpy(baru.jenisLayanan, "Express");
             break;
     }
+    strcpy(baru.status, "Menunggu");
 
     // Menghitung total biaya
     baru.totalBiaya = hitungBiaya(kodeLayanan, baru.berat);
