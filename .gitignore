@@ -1,0 +1,14 @@
+
+# File hasil compile
+*.exe
+*.o
+
+# Folder hasil build
+build/
+
+# File konfigurasi lokal VS Code tertentu
+.vscode/*.log
+
+# File sementara
+*.tmp
+
