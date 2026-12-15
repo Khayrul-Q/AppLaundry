@@ -12,3 +12,6 @@ build/
 # File sementara
 *.tmp
 
+#txt
+*.txt
+
